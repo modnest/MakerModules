@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 924 160" width="924" height="160">
-<title>modunest wordmark</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 804 160" width="804" height="160">
+<title>modnest wordmark</title>
 <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
 <g transform="translate(0 0) scale(1)" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter">
   <path d="M7.5 140 V40"/>
@@ -9,14 +9,12 @@
   <path d="M154.5 90 A42.5 42.5 0 1 0 239.5 90 A42.5 42.5 0 1 0 154.5 90 Z"/>
   <path d="M274.5 90 A42.5 42.5 0 1 0 359.5 90 A42.5 42.5 0 1 0 274.5 90 Z"/>
   <path d="M359.5 140 V0"/>
-  <path d="M394.5 40 V90.0 A42.5 42.5 0 0 0 479.5 90.0"/>
-  <path d="M479.5 40 V140"/>
-  <path d="M514.5 140 V40"/>
-  <path d="M514.5 90.0 A42.5 42.5 0 0 1 599.5 90.0 V140"/>
-  <path d="M634.5 92 H719.45 A42.5 42.5 0 1 0 708.58 118.44"/>
-  <path d="M805.97 67.47 A27 19 0 1 0 781.5 94.5 A27 19 0 1 1 757.03 121.53"/>
-  <path d="M858 12 V108.5 A24 24 0 0 0 882 132.5 H896"/>
-  <path d="M836 47.5 H898"/>
+  <path d="M394.5 140 V40"/>
+  <path d="M394.5 90.0 A42.5 42.5 0 0 1 479.5 90.0 V140"/>
+  <path d="M514.5 92 H599.45 A42.5 42.5 0 1 0 588.58 118.44"/>
+  <path d="M685.97 67.47 A27 19 0 1 0 661.5 94.5 A27 19 0 1 1 637.03 121.53"/>
+  <path d="M738 12 V108.5 A24 24 0 0 0 762 132.5 H776"/>
+  <path d="M716 47.5 H778"/>
 </g>
 </g>
 </svg>

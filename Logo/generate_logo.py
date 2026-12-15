@@ -1,4 +1,4 @@
-"""modunest logo generator.
+"""modnest logo generator.
 
 Erzeugt das Logo als reine SVG-Strichzeichnung (keine Fonts, keine Effekte),
 damit es 1:1 in KiCad (Footprint-Editor -> Datei -> Grafik importieren) als
@@ -8,7 +8,7 @@ Aufbau (nach Jans Entwurf):
   links  : stilisierte Leiterplatte mit Bus-Leitungen, Bahn und Vias
   mitte  : Haus mit Öse am Giebel und zwei Zahnrädern (Smart Home)
   rechts : Breadboard mit Lochraster
-  alles verbunden durch Leiterbahnen; Schriftzug "modunest" optional darunter.
+  alles verbunden durch Leiterbahnen; Schriftzug "modnest" optional darunter.
 
 Aufruf:  python generate_logo.py   -> schreibt die SVGs in diesen Ordner.
 """
@@ -270,9 +270,15 @@ ASC = 140
 R = (H - W) / 2          # 38
 
 
-def letters():
-    """dict: buchstabe -> (breite_aussen, funktion(x, base) -> liste pfade)"""
-    h = W / 2
+def letters(w=None):
+    """dict: buchstabe -> (breite_aussen, funktion(x, base) -> liste pfade)
+
+    w: Strichstärke (Standard W). Ein Pfad-Eintrag kann statt eines Strings
+    auch (pfad, y_oben) sein: dann wird er oben bei y_oben abgeschnitten
+    (nur von make_extras.py ausgewertet, für schräge Strichenden)."""
+    Wl = W if w is None else w
+    h = Wl / 2
+    R = (H - Wl) / 2
     cy = lambda b: b - H / 2
 
     def o(x, b):
@@ -322,12 +328,44 @@ def letters():
         return [f"M{sx} {b-128} V{b-h-r} A{r} {r} 0 0 0 {sx+r} {b-h} H{sx+r+14}",
                 f"M{x} {b-H+h} H{x+62}"]
 
-    return {"m": (112 + W, m), "o": (100, o), "d": (100, d),
+    def a(x, b):
+        return [circle(x + 50, cy(b), R), f"M{x+100-h} {b} V{b-H}"]
+
+    def l(x, b):
+        return [f"M{x+h} {b} V{b-ASC}"]
+
+    def r(x, b):
+        return [f"M{x+h} {b} V{b-H}",
+                f"M{x+h} {cy(b)} A{R} {R} 0 0 1 {x+h+R} {b-H+h} H{x+h+R+10}"]
+
+    def k(x, b):
+        # Arm: vom Stamm schräg nach oben rechts, oben auf x-Höhe abgeschnitten
+        p0 = (x + h, b - 30)
+        p1 = (x + 70, b - H)
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+        L = math.hypot(dx, dy)
+        ux, uy = dx / L, dy / L
+        arm = f"M{f(p0[0])} {f(p0[1])} L{f(p1[0]+ux*30)} {f(p1[1]+uy*30)}"
+        # Bein: von der Arm-Mitte nach unten rechts, an der Grundlinie abgeschnitten
+        q = (p0[0] + dx * 0.42, p0[1] + dy * 0.42)
+        e = (x + 74, b)
+        lx, ly = e[0] - q[0], e[1] - q[1]
+        lL = math.hypot(lx, ly)
+        leg = f"M{f(q[0])} {f(q[1])} L{f(e[0]+lx/lL*30)} {f(e[1]+ly/lL*30)}"
+        return [f"M{x+h} {b} V{b-ASC}", (arm, b - H), leg]
+
+    def M(x, b):
+        wd = 130
+        return [f"M{x+h} {b} V{b-ASC} L{x+wd/2} {b-30} L{x+wd-h} {b-ASC} V{b}"]
+
+    return {"m": (112 + Wl, m), "o": (100, o), "d": (100, d),
             "u": (100, u), "n": (100, n), "e": (100, e),
-            "s": (2 * 27 + W, s), "t": (68, t)}
+            "s": (2 * 27 + Wl, s), "t": (68, t),
+            "a": (100, a), "l": (Wl, l), "r": (h + R + 10, r),
+            "k": (84, k), "M": (130, M)}
 
 
-def wordmark(text="modunest", gap=20):
+def wordmark(text="modnest", gap=20):
     L = letters()
     x, base = 0, ASC
     paths = []
@@ -374,13 +412,13 @@ def main():
     _, ww, wh = wordmark()
 
     # 1) nur Icon
-    (OUT / "modunest_icon.svg").write_text(
-        svg_doc(ib, (-m, itop - m, iw + 2 * m, ih - itop + 2 * m), "modunest icon"),
+    (OUT / "modnest_icon.svg").write_text(
+        svg_doc(ib, (-m, itop - m, iw + 2 * m, ih - itop + 2 * m), "modnest icon"),
         encoding="utf-8")
 
     # 2) nur Schriftzug
-    (OUT / "modunest_wordmark.svg").write_text(
-        svg_doc(word_group(1, 0, 0), (-m, -m, ww + 2 * m, wh + 2 * m), "modunest wordmark"),
+    (OUT / "modnest_wordmark.svg").write_text(
+        svg_doc(word_group(1, 0, 0), (-m, -m, ww + 2 * m, wh + 2 * m), "modnest wordmark"),
         encoding="utf-8")
 
     # 3) Icon + Schriftzug darunter (Schrift so breit wie das Icon)
@@ -389,8 +427,8 @@ def main():
     wy = ih + gap
     body = ib + word_group(sc, 0, wy)
     total_h = wy + wh * sc
-    (OUT / "modunest_logo.svg").write_text(
-        svg_doc(body, (-m, itop - m, iw + 2 * m, total_h - itop + 2 * m), "modunest logo"),
+    (OUT / "modnest_logo.svg").write_text(
+        svg_doc(body, (-m, itop - m, iw + 2 * m, total_h - itop + 2 * m), "modnest logo"),
         encoding="utf-8")
     print(f"icon {iw:.0f}x{ih-itop:.0f}, wordmark {ww:.0f}x{wh:.0f}, scale {sc:.3f}")
 

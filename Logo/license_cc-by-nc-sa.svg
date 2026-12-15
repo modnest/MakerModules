@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-63.77 -63.77 472.54 127.54" width="472.54" height="127.54">
+<title>CC BY-NC-SA</title>
+<g fill="none" stroke="#000" stroke-width="7.54" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-50 0 A50 50 0 1 0 50 0 A50 50 0 1 0 -50 0 Z"/>
+  <path d="M-9.81 -9.19 A13 13 0 1 0 -9.81 9.19"/>
+  <path d="M28.19 -9.19 A13 13 0 1 0 28.19 9.19"/>
+  <path d="M65 0 A50 50 0 1 0 165 0 A50 50 0 1 0 65 0 Z"/>
+  <path d="M100 14 V-3 A7 7 0 0 1 107 -10 H123 A7 7 0 0 1 130 -3 V14"/>
+  <path d="M115 -10 V8 M105 34 L115 8 L125 34"/>
+  <path d="M180 0 A50 50 0 1 0 280 0 A50 50 0 1 0 180 0 Z"/>
+  <path d="M239.06 -14.23 A10 10 0 1 0 230 0 A10 10 0 1 1 220.94 14.23"/>
+  <path d="M230 -27 V27"/>
+  <path d="M197.47 -32.53 L262.53 32.53"/>
+  <path d="M295 0 A50 50 0 1 0 395 0 A50 50 0 1 0 295 0 Z"/>
+  <path d="M329.44 15.56 A22 22 0 1 0 323.75 -5.69"/>
+</g>
+<g fill="#000">
+  <path d="M107 -28 A8 8 0 1 0 123 -28 A8 8 0 1 0 107 -28 Z"/>
+  <path d="M320.38 6.86 L313.64 -10.47 L334.89 -4.78 Z"/>
+</g>
+</svg>

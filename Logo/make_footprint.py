@@ -1,11 +1,11 @@
-"""modunest-Logo -> KiCad-Footprints (Silkscreen).
+"""modnest-Logo -> KiCad-Footprints (Silkscreen).
 
 Icon     : native Linien / Bögen / Kreise (runde Enden = wie im SVG), Zahnräder
            und Breadboard-Löcher als gefüllte Flächen.
 Schrift  : gefüllte Polygone (eckige Strichenden wie im SVG), via shapely.
 
 Aufruf:  python make_footprint.py      (benötigt: pip install shapely)
-Ausgabe: Logo/modunest.pretty/*.kicad_mod
+Ausgabe: Logo/modnest.pretty/*.kicad_mod
 """
 
 import math
@@ -19,7 +19,7 @@ from shapely.ops import unary_union
 
 import generate_logo as G
 
-OUT = Path(__file__).resolve().parent / "modunest.pretty"
+OUT = Path(__file__).resolve().parent / "modnest.pretty"
 LAYER = "F.SilkS"
 
 ICON_SIZES = (15, 20, 30)        # Breite in mm
@@ -132,8 +132,8 @@ class FP:
         self.items.append(f"\t(fp_poly\n\t\t(pts {body})\n" + self._tail(0, True))
 
     def write(self, descr):
-        h = (f'(footprint "{self.name}"\n\t(version 20260206)\n\t(generator "modunest_make_footprint")\n'
-             f'\t(layer "F.Cu")\n\t(descr "{descr}")\n\t(tags "Logo modunest")\n')
+        h = (f'(footprint "{self.name}"\n\t(version 20260206)\n\t(generator "modnest_make_footprint")\n'
+             f'\t(layer "F.Cu")\n\t(descr "{descr}")\n\t(tags "Logo modnest")\n')
         for prop, val, lay in (("Reference", "REF**", "F.SilkS"), ("Value", self.name, "F.Fab")):
             h += (f'\t(property "{prop}" "{val}"\n\t\t(at 0 0 0)\n\t\t(layer "{lay}")\n'
                   f'\t\t(hide yes)\n\t\t(uuid "{uuid.uuid4()}")\n'
@@ -235,12 +235,12 @@ def main():
     OUT.mkdir(exist_ok=True)
     print(f"{'Footprint':32} {'Größe mm':>12} {'Strich':>7} {'Via-Loch':>9} {'Via-Lücke':>9} {'Schrift':>8}")
     for w in ICON_SIZES:
-        n = f"modunest_Icon_{w}mm_SilkScreen"
-        k, h = build(n, w, False, f"modunest Logo, nur Icon, {w} mm breit")
+        n = f"modnest_Icon_{w}mm_SilkScreen"
+        k, h = build(n, w, False, f"modnest Logo, nur Icon, {w} mm breit")
         report(n, w, h, k)
     for w in LOGO_SIZES:
-        n = f"modunest_Logo_{w}mm_SilkScreen"
-        k, h = build(n, w, True, f"modunest Logo mit Schriftzug, {w} mm breit")
+        n = f"modnest_Logo_{w}mm_SilkScreen"
+        k, h = build(n, w, True, f"modnest Logo mit Schriftzug, {w} mm breit")
         report(n, w, h, k)
 
 
