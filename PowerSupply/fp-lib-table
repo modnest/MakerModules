@@ -1,3 +1,4 @@
 (fp_lib_table
 	(version 7)
+	(lib (name "modnest")(type "KiCad")(uri "${KIPRJMOD}/../Logo/modnest.pretty")(options "")(descr "modnest: Logo, Schriftzuege, Lizenzkennzeichnung (Silkscreen)"))
 )
