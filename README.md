@@ -41,7 +41,7 @@ Diese Zusammenfassung ersetzt nicht den Lizenztext; maßgeblich ist allein `LICE
 Für eine kommerzielle Nutzung (z. B. Fertigung und Verkauf von Platinen oder
 Bausätzen, Einbindung in kommerzielle Produkte) können **auf Anfrage gesonderte
 kommerzielle Lizenzen** vergeben werden. Bitte nimm dazu Kontakt mit dem Urheber auf,
-z. B. über ein [Issue in diesem Repository](https://github.com/modnest/MakerModules-Dev/issues).
+z. B. über ein [Issue in diesem Repository](https://github.com/modnest/MakerModules/issues).
 
 Die Namen und Logos „modnest“ und „MakerModules“ sind von der Lizenz nicht umfasst
 (vgl. Abschnitt 2(b)(2) der Lizenz) und dürfen nicht so verwendet werden, dass der
